@@ -1,0 +1,38 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Contacto{% endblock %}
+
+{% block contenido %}
+<div class="card" style="max-width:580px; margin:0 auto;">
+    <h1>📨 {{ titulo }}</h1>
+    <p style="color:#888; margin-bottom:1.5rem; font-size:0.9rem;">
+        Demostración de Form clásico (sin modelo) con validaciones personalizadas.
+    </p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-error">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+        {% endif %}
+
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        <a href="{% url 'catalogo:home' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+    <div style="margin-top:1.5rem; font-size:0.8rem; color:#999; padding:0.8rem; background:#f8f9fa; border-radius:8px;">
+        <strong>Validaciones activas:</strong> longitud mínima/máxima · dominios bloqueados · sanitización · validación cross-field
+    </div>
+</div>
+{% endblock %}

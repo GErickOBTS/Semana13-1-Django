@@ -1,0 +1,44 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Dashboard — Staff{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <h1>📊 {{ titulo }}</h1>
+    <p style="color:#666; margin-bottom:1.5rem;">Panel de control para usuarios staff. Información de sesión y estadísticas del sistema.</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:1rem; margin-bottom:2rem;">
+        <div style="background:#fff5f7; padding:1.2rem; border-radius:10px; text-align:center; border:1.5px solid #f8d7da;">
+            <div style="font-size:2rem; font-weight:700; color:#e94560;">{{ stats.total }}</div>
+            <div style="color:#888; font-size:0.85rem;">Total productos</div>
+        </div>
+        <div style="background:#f0fff4; padding:1.2rem; border-radius:10px; text-align:center; border:1.5px solid #c3e6cb;">
+            <div style="font-size:2rem; font-weight:700; color:#28a745;">{{ stats.disponibles }}</div>
+            <div style="color:#888; font-size:0.85rem;">Disponibles</div>
+        </div>
+        <div style="background:#fff3cd; padding:1.2rem; border-radius:10px; text-align:center; border:1.5px solid #ffc107;">
+            <div style="font-size:2rem; font-weight:700; color:#856404;">{{ stats.sin_stock }}</div>
+            <div style="color:#888; font-size:0.85rem;">Sin stock</div>
+        </div>
+        <div style="background:#e8f4fd; padding:1.2rem; border-radius:10px; text-align:center; border:1.5px solid #b8daff;">
+            <div style="font-size:2rem; font-weight:700; color:#004085;">{{ sesion_visitas }}</div>
+            <div style="color:#888; font-size:0.85rem;">Visitas sesión</div>
+        </div>
+    </div>
+
+    <h2 style="margin-bottom:1rem;">👤 Información de sesión</h2>
+    <div style="background:#f8f9fa; padding:1rem; border-radius:8px; font-size:0.9rem;">
+        <div style="margin-bottom:0.5rem;"><strong>Usuario:</strong> {{ usuario.username }} ({{ usuario.email }})</div>
+        <div style="margin-bottom:0.5rem;"><strong>Es staff:</strong> {% if usuario.is_staff %}✅ Sí{% else %}❌ No{% endif %}</div>
+        <div style="margin-bottom:0.5rem;"><strong>Es superuser:</strong> {% if usuario.is_superuser %}✅ Sí{% else %}❌ No{% endif %}</div>
+        <div style="margin-bottom:0.5rem;"><strong>Última URL visitada:</strong> <code>{{ ultima_url }}</code></div>
+        <div><strong>Visitas en esta sesión:</strong> {{ sesion_visitas }}</div>
+    </div>
+
+    <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="{% url 'catalogo:crear_producto' %}" class="btn btn-primary">+ Nuevo producto</a>
+        <a href="{% url 'catalogo:producto_list' %}" class="btn btn-secondary">Ver catálogo</a>
+        <a href="/admin/" class="btn btn-secondary">Panel Admin</a>
+    </div>
+</div>
+{% endblock %}

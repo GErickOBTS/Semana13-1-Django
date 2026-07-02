@@ -1,0 +1,23 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Eliminar {{ producto.nombre }}{% endblock %}
+
+{% block contenido %}
+<div class="card" style="max-width:450px; margin:0 auto; text-align:center;">
+    <div style="font-size:2.5rem; margin-bottom:1rem;">⚠️</div>
+    <h1 style="color:#dc3545;">Confirmar eliminación</h1>
+    <p style="color:#555; margin:1rem 0;">
+        ¿Estás seguro de que deseas eliminar <strong>"{{ producto.nombre }}"</strong>?
+        Esta acción no se puede deshacer.
+    </p>
+    <div style="background:#f8d7da; padding:0.8rem; border-radius:8px; margin:1rem 0; font-size:0.85rem;">
+        <strong>Precio:</strong> S/. {{ producto.precio }} &nbsp;|&nbsp;
+        <strong>Stock:</strong> {{ producto.stock }} unidades
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">🗑️ Sí, eliminar</button>
+        <a href="{% url 'catalogo:producto_list' %}" class="btn btn-secondary" style="margin-left:0.5rem;">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

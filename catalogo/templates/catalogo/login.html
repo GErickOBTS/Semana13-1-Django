@@ -1,0 +1,47 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block contenido %}
+<div class="card" style="max-width:420px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:1.5rem;">
+        <div style="font-size:2.5rem;">🔐</div>
+        <h1>{{ titulo }}</h1>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {# Campo 'next': redirige al usuario a donde intentaba ir #}
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% endif %}
+
+        <div class="form-group">
+            <label for="id_username">Usuario</label>
+            <input type="text" id="id_username" name="username"
+                   autocomplete="username" autofocus
+                   placeholder="Tu nombre de usuario"
+                   value="{{ request.POST.username|default:'' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="id_password">Contraseña</label>
+            <input type="password" id="id_password" name="password"
+                   autocomplete="current-password"
+                   placeholder="Tu contraseña"
+                   required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.7rem;">
+            Ingresar →
+        </button>
+    </form>
+
+    <div style="margin-top:1.5rem; padding:0.8rem; background:#f0f2f5; border-radius:8px; font-size:0.82rem; color:#666; text-align:center;">
+        ¿No tienes cuenta? Contacta al administrador del sistema.<br>
+        <a href="/admin/" style="color:#e94560;">Panel de administración</a>
+    </div>
+</div>
+{% endblock %}

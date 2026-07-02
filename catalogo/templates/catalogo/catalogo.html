@@ -1,0 +1,84 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Catálogo de Productos{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h1 style="margin:0;">📦 {{ titulo }}</h1>
+        {% if user.has_perm('catalogo.add_producto') %}
+            <a href="{% url 'catalogo:crear_producto' %}" class="btn btn-primary">+ Nuevo producto</a>
+        {% endif %}
+    </div>
+
+    {% if productos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                {% if user.is_staff %}<th>Acciones</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for producto in productos %}
+            <tr>
+                <td><strong>{{ producto.nombre|title }}</strong><br><small style="color:#999;">{{ producto.fecha_creacion|date:"d/m/Y" }}</small></td>
+                <td style="color:#666; max-width:200px;">{{ producto.descripcion|truncatewords:10|default:"—" }}</td>
+                <td><strong style="color:#e94560;">S/. {{ producto.precio }}</strong></td>
+                <td>
+                    {% if producto.stock == 0 %}
+                        <span style="color:red;">⛔ Sin stock</span>
+                    {% elif producto.stock < 5 %}
+                        <span style="color:orange;">⚠️ {{ producto.stock }}</span>
+                    {% else %}
+                        <span style="color:green;">✅ {{ producto.stock }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if producto.disponible %}
+                        <span class="badge badge-success">Disponible</span>
+                    {% else %}
+                        <span class="badge badge-danger">No disponible</span>
+                    {% endif %}
+                </td>
+                {% if user.is_staff %}
+                <td>
+                    <a href="{% url 'catalogo:editar_producto' producto.pk %}" class="btn btn-secondary btn-sm">✏️ Editar</a>
+                    <a href="{% url 'catalogo:eliminar_producto' producto.pk %}" class="btn btn-danger btn-sm">🗑️</a>
+                </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {# Paginación #}
+    {% if is_paginated %}
+    <div style="display:flex; gap:0.5rem; margin-top:1.5rem; justify-content:center;">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary btn-sm">← Anterior</a>
+        {% endif %}
+        <span style="padding:0.3rem 0.8rem; background:#f8f9fa; border-radius:6px; font-size:0.85rem;">
+            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        </span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary btn-sm">Siguiente →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+        <div style="text-align:center; padding:3rem; color:#888;">
+            <div style="font-size:3rem;">📭</div>
+            <p>No hay productos disponibles.</p>
+            {% if user.has_perm('catalogo.add_producto') %}
+                <a href="{% url 'catalogo:crear_producto' %}" class="btn btn-primary" style="margin-top:1rem;">Crear el primero</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

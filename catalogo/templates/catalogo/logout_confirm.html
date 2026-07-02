@@ -1,0 +1,16 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Cerrar sesión{% endblock %}
+
+{% block contenido %}
+<div class="card" style="max-width:400px; margin:0 auto; text-align:center;">
+    <div style="font-size:2.5rem; margin-bottom:1rem;">👋</div>
+    <h1>¿Cerrar sesión?</h1>
+    <p style="color:#666; margin:1rem 0;">Tu sesión activa será terminada.</p>
+    <form method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, cerrar sesión</button>
+    </form>
+    <a href="{% url 'catalogo:home' %}" class="btn btn-secondary" style="margin-left:0.5rem;">Cancelar</a>
+</div>
+{% endblock %}

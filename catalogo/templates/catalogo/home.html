@@ -1,0 +1,43 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Inicio — Catálogo Django 5.x{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <h1>👋 Bienvenido al Catálogo</h1>
+    <p style="color:#555; margin-bottom:1.5rem;">Sistema de gestión de productos con Django 5.x — Forms, Admin, Middleware, Sesiones y Seguridad.</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:1rem; margin-bottom:1.5rem;">
+        <div style="background:#fff5f7; border-radius:10px; padding:1.2rem; text-align:center; border:1.5px solid #f8d7da;">
+            <div style="font-size:2rem; font-weight:700; color:#e94560;">{{ total_productos }}</div>
+            <div style="color:#888; font-size:0.9rem;">Productos registrados</div>
+        </div>
+        <div style="background:#f0fff4; border-radius:10px; padding:1.2rem; text-align:center; border:1.5px solid #c3e6cb;">
+            <div style="font-size:2rem; font-weight:700; color:#28a745;">{{ total_visitas }}</div>
+            <div style="color:#888; font-size:0.9rem;">Visitas en esta sesión</div>
+        </div>
+        {% if user.is_authenticated %}
+        <div style="background:#e8f4fd; border-radius:10px; padding:1.2rem; text-align:center; border:1.5px solid #b8daff;">
+            <div style="font-size:2rem;">👤</div>
+            <div style="color:#555; font-size:0.9rem;">{{ user.username }}</div>
+            <div style="color:#888; font-size:0.78rem;">{{ user.email }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="{% url 'catalogo:producto_list' %}" class="btn btn-primary">Ver productos</a>
+        <a href="{% url 'catalogo:contacto' %}" class="btn btn-secondary">Contacto</a>
+        {% if user.is_staff %}
+            <a href="{% url 'catalogo:crear_producto' %}" class="btn btn-primary">+ Nuevo producto</a>
+            <a href="{% url 'catalogo:dashboard' %}" class="btn btn-secondary">Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if primera_visita and primera_visita != 'esta sesión' %}
+<div class="card" style="padding:1rem;">
+    <small style="color:#888;">🕐 Primera visita de esta sesión: {{ primera_visita }}</small>
+</div>
+{% endif %}
+{% endblock %}
